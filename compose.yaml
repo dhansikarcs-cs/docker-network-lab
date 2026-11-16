@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    command: ["python", "api.py"]
+    ports:
+      - "127.0.0.1:8080:8000"
+    networks:
+      - labnet
+
+  client:
+    build: .
+    command: ["python", "client.py"]
+    profiles:
+      - tools
+    environment:
+      API_HOST: api
+      API_PORT: "8000"
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    name: docker-network-lab
